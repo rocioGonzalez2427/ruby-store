@@ -1,0 +1,25 @@
+<h1><%= @product.name %></h1>
+
+<%# Imagen destacada si existe %>
+<% if @product.featured_image.attached? %>
+  <p>
+    <%= image_tag @product.featured_image, style: "max-width: 300px; height: auto;" %>
+  </p>
+<% end %>
+
+<%# Descripción rica (Action Text) %>
+<p>
+  <strong>Description:</strong><br>
+  <%= @product.description %>
+</p>
+
+<%# Información de inventario + formulario de suscripción si no hay stock %>
+<div>
+  <%= render "inventory", product: @product %>
+</div>
+
+<hr>
+
+<%= link_to "Edit", edit_product_path(@product) %> |
+<%= link_to "Back to products", root_path %> |
+<%= button_to "Delete", product_path(@product), method: :delete, data: { confirm: "Are you sure?" } %>
