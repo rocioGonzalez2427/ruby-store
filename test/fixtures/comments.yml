@@ -1,0 +1,11 @@
+product_tshirt_comment_1:
+  body: "Great t-shirt!"
+  commentable: tshirt (Product)
+
+product_tshirt_comment_2:
+  body: "I love the fabric."
+  commentable: tshirt (Product)
+
+product_pants_comment_1:
+  body: "Nice pants!"
+  commentable: pants (Product)

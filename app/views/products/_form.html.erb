@@ -1,48 +1,48 @@
-<%= form_with model: product do |form| %>
-  <% if product.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(product.errors.count, "error") %> prohibited this product from being saved:</h2>
-      <ul>
-        <% product.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+<div class="product-form">
+  <%= form_with(model: product, local: true, html: { class: "product-form__form" }) do |form| %>
+    <% if product.errors.any? %>
+      <div class="product-form__errors">
+        <h2><%= pluralize(product.errors.count, "error") %> prevented this product from being saved:</h2>
+        <ul>
+          <% product.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="product-form__field">
+      <%= form.label :name %>
+      <%= form.text_field :name, class: "product-form__input" %>
+    </div>
+
+    <div class="product-form__field">
+
+  <%= form.label :description %>
+    <%= form.text_area :description,
+          rows: 4,
+          class: "product-form__input",
+          value: (form.object.description&.to_plain_text || "") %>
+  </div>
+
+    <div class="product-form__field">
+      <%= form.label :featured_image %>
+      <%= form.file_field :featured_image,
+            class: "product-form__input product-form__input--file" %>
+    </div>
+
+    <div class="product-form__field">
+      <%= form.label :inventory_count %>
+      <%= form.number_field :inventory_count,
+            min: 0,
+            class: "product-form__input" %>
+    </div>
+
+    <div class="product-form__actions">
+      <%= form.submit (product.persisted? ? "Update product" : "Create product"),
+          class: "btn btn--primary" %>
+
+      <%= link_to "Cancel", products_path, class: "btn btn--secondary" %>
     </div>
   <% end %>
-
-  <div>
-    <%= form.label :name %><br>
-    <%= form.text_field :name %>
-    <% if product.errors[:name].any? %>
-      <div style="color: red"><%= product.errors[:name].first %></div>
-    <% end %>
-  </div>
-
-  <div>
-    <%= form.label :description %><br>
-    <%= form.rich_text_area :description %>
-    <% if product.errors[:description].any? %>
-      <div style="color: red"><%= product.errors[:description].first %></div>
-    <% end %>
-  </div>
-
-  <div>
-    <%= form.label :featured_image, style: "display: block" %>
-    <%= form.file_field :featured_image, accept: "image/*" %>
-    <% if product.errors[:featured_image].any? %>
-      <div style="color: red"><%= product.errors[:featured_image].first %></div>
-    <% end %>
-  </div>
-
-  <div>
-    <%= form.label :inventory_count %><br>
-    <%= form.number_field :inventory_count, min: 0 %>
-    <% if product.errors[:inventory_count].any? %>
-      <div style="color: red"><%= product.errors[:inventory_count].first %></div>
-    <% end %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
-<% end %>
+</div>

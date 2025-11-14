@@ -1,3 +1,9 @@
+PATH
+  remote: admin
+  specs:
+    admin (0.1.0)
+      rails (>= 8.1.1)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -364,6 +370,7 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
+  admin!
   bcrypt (~> 3.1.7)
   bootsnap
   brakeman
